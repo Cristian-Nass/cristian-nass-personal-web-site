@@ -25,9 +25,6 @@ const Education = () => {
                   </span>
                 </div>
                 <p className="mt-3 leading-relaxed text-muted">{item.field}</p>
-                <p className="mt-4 font-mono text-xs text-muted/70">
-                  Certified No. {item.certified}
-                </p>
               </div>
             </Reveal>
           ))}

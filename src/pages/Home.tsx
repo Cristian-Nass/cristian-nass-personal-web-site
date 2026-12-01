@@ -52,7 +52,7 @@ const Home = () => {
         </motion.p>
 
         <h1 className="display-xl text-cloud">
-          {['Front-end', 'Developer'].map((line, i) => (
+          {['Frontend', 'Engineer'].map((line, i) => (
             <span key={line} className="block overflow-hidden">
               <motion.span
                 className="block"
@@ -74,7 +74,7 @@ const Home = () => {
           animate={{opacity: 1, y: 0}}
           transition={{duration: 0.6, delay: 0.5, ease}}
           className="mt-8 max-w-2xl text-lg leading-relaxed text-muted">
-          Front-end engineer with{' '}
+          Frontend engineer with{' '}
           <span className="text-cloud">15+ years</span> shipping fast,
           accessible web applications — from polished React, Vue and Angular
           interfaces to the Node and serverless back-ends behind them. Equal
@@ -88,8 +88,8 @@ const Home = () => {
           className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-3">
           {[
             {value: '15+', label: 'Years experience'},
-            {value: 'Full-stack', label: 'Front-end focused'},
-            {value: 'React · Vue · Angular', label: 'Across the JS ecosystem'},
+            {value: '5', label: 'UI frameworks'},
+            {value: '3.5', label: 'Years at Knowit'},
           ].map((stat) => (
             <div key={stat.label} className="flex flex-col">
               <span className="font-display text-lg font-semibold text-cloud">
@@ -108,7 +108,7 @@ const Home = () => {
           transition={{duration: 0.6, delay: 0.7, ease}}
           className="mt-10 flex flex-wrap items-center gap-4">
           <a
-            href="#experiences"
+            href="#projects"
             className="rounded-full bg-accent px-7 py-3 font-mono text-xs uppercase tracking-widest text-ink transition-transform duration-300 hover:-translate-y-0.5">
             View my work
           </a>

@@ -1,5 +1,10 @@
 import {useEffect, useState} from 'react';
-import {motion, useScroll, useSpring} from 'framer-motion';
+import {
+  motion,
+  useMotionValueEvent,
+  useScroll,
+  useSpring,
+} from 'framer-motion';
 import {useMediaQuery} from 'usehooks-ts';
 
 const items = [
@@ -7,6 +12,7 @@ const items = [
   {title: 'About', id: 'about'},
   {title: 'Education', id: 'education'},
   {title: 'Work', id: 'experiences'},
+  {title: 'Projects', id: 'projects'},
   {title: 'Contact', id: 'contact'},
 ];
 
@@ -14,8 +20,12 @@ const Navbar = () => {
   const isDesktop = useMediaQuery('(min-width: 768px)');
   const [active, setActive] = useState('home');
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(() => window.scrollY > 24);
 
-  const {scrollYProgress} = useScroll();
+  const {scrollY, scrollYProgress} = useScroll();
+  // Give the header a backdrop once the page moves, so section content
+  // scrolls behind it instead of through the logo.
+  useMotionValueEvent(scrollY, 'change', (y) => setScrolled(y > 24));
   const progress = useSpring(scrollYProgress, {
     stiffness: 120,
     damping: 30,
@@ -46,7 +56,12 @@ const Navbar = () => {
         style={{scaleX: progress}}
       />
 
-      <header className="fixed top-0 left-0 right-0 z-50">
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 border-b transition-colors duration-300 ${
+          scrolled || open
+            ? 'border-line bg-ink/80 backdrop-blur-md'
+            : 'border-transparent'
+        }`}>
         <div className="mx-auto flex max-w-content items-center justify-between px-6 py-5 md:px-10">
           <a
             href="#home"

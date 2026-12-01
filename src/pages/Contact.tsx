@@ -5,16 +5,21 @@ const links = [
   {label: 'Email', value: 'cristian.tirdad@gmail.com', href: 'mailto:cristian.tirdad@gmail.com'},
   {label: 'LinkedIn', value: 'linkedin.com/in/cristnass', href: 'https://linkedin.com/in/cristnass'},
   {label: 'GitHub', value: 'github.com/cristian-nass', href: 'https://github.com/cristian-nass'},
-  {label: 'Phone', value: '+46 76 293 18 96', href: 'tel:+46762931896'},
 ];
 
 const Contact = () => {
   return (
     <div className="relative">
-      <div className="glow left-1/2 top-0 h-[400px] w-[500px] -translate-x-1/2 bg-accent" />
+      {/* Clip the glow at the sides so it can't widen the page. The box
+          starts 10rem above the section so the blur can still bleed upward. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 -top-40 bottom-0 overflow-hidden">
+        <div className="glow left-1/2 top-40 h-[400px] w-[500px] -translate-x-1/2 bg-accent" />
+      </div>
 
       <div className="section-shell text-center">
-        <SectionHeading index="04" eyebrow="Contact" title="" />
+        <SectionHeading index="05" eyebrow="Contact" title="" />
 
         <Reveal>
           <p className="eyebrow mb-6 justify-center">Let's build something</p>
@@ -43,7 +48,7 @@ const Contact = () => {
                 href={link.href}
                 target={link.href.startsWith('http') ? '_blank' : undefined}
                 rel={link.href.startsWith('http') ? 'noreferrer' : undefined}
-                className="group bg-ink-card/80 p-6 text-left transition-colors duration-300 hover:bg-ink-card">
+                className="group bg-ink-card/80 p-6 text-left transition-colors duration-300 hover:bg-ink-card sm:first:col-span-2">
                 <p className="eyebrow mb-2">{link.label}</p>
                 <p className="font-display text-cloud transition-colors duration-300 group-hover:text-accent">
                   {link.value}

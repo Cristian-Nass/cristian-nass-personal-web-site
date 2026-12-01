@@ -15,7 +15,7 @@ export const experiences = [
     id: 1,
     company: 'Uppsala University',
     year: '2024-2025',
-    job: 'Web-App/Mobile Developer',
+    job: 'Web Application Developer',
     location: 'Uppsala, Sweden',
     description: [
       'Helped build a high-performance, full-stack web application end to end as part of a collaborative development team.',
@@ -38,7 +38,7 @@ export const experiences = [
   },
   {
     id: 3,
-    company: 'Nina Tryckeri',
+    company: 'Nina Tryck AB',
     year: '2018-2019',
     job: 'Web App Developer',
     location: 'Uppsala, Sweden',
@@ -53,7 +53,7 @@ export const experiences = [
     company: 'Kian',
     year: '2014-2017',
     job: 'Web App Developer',
-    location: 'Mashad, Iran',
+    location: 'Mashhad, Iran',
     description: [
       'Contributed to teams delivering web applications across a wide range of industries, building a strong full-stack foundation early in my career.',
       'Developed responsive front-ends with HTML, CSS, JavaScript, and jQuery.',

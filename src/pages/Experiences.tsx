@@ -8,13 +8,21 @@ import {experiences} from '../utils/experiences';
 
 const Experiences = () => {
   const isDesktop = useMediaQuery('(min-width: 768px)');
+  // Mobile accordion: nothing open until tapped.
   const [activeId, setActiveId] = useState<number | null>(null);
-  const active = experiences.find((e) => e.id === activeId) ?? null;
+  // Desktop detail panel: falls back to the newest role (first in the list).
+  const desktopActiveId = activeId ?? experiences[0].id;
+  const active =
+    experiences.find((e) => e.id === desktopActiveId) ?? experiences[0];
 
   return (
     <div className="relative">
-      {/* decorative glow */}
-      <div className="glow right-[-10%] top-[30%] h-[360px] w-[360px] bg-accent-2" />
+      {/* Decorative glow, clipped so it can't widen the page */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="glow right-[-10%] top-[30%] h-[360px] w-[360px] bg-accent-2" />
+      </div>
 
       <div className="section-shell">
         <SectionHeading
@@ -29,7 +37,7 @@ const Experiences = () => {
             <div className="col-span-5">
               <ul className="relative border-l border-line">
                 {experiences.map((item) => {
-                  const isActive = item.id === activeId;
+                  const isActive = item.id === desktopActiveId;
                   return (
                     <li key={item.id} className="relative">
                       <button
@@ -65,18 +73,6 @@ const Experiences = () => {
             <div className="col-span-7">
               <div className="sticky top-28 rounded-2xl border border-line bg-ink-card/60 p-9">
                 <AnimatePresence mode="wait">
-                  {!active ? (
-                    <motion.div
-                      key="empty"
-                      initial={{opacity: 0}}
-                      animate={{opacity: 1}}
-                      exit={{opacity: 0}}
-                      className="flex h-40 items-center justify-center">
-                      <p className="font-mono text-sm text-muted">
-                        ← Pick a role
-                      </p>
-                    </motion.div>
-                  ) : (
                   <motion.div
                     key={active.id}
                     initial={{opacity: 0, y: 16}}
@@ -95,7 +91,6 @@ const Experiences = () => {
                       className="mt-6"
                     />
                   </motion.div>
-                  )}
                 </AnimatePresence>
               </div>
             </div>

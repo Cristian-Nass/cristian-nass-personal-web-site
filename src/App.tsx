@@ -3,6 +3,7 @@ import Home from './pages/Home';
 import About from './pages/About';
 import Education from './pages/Education';
 import Experiences from './pages/Experiences';
+import Projects from './pages/Projects';
 import Contact from './pages/Contact';
 
 function App() {
@@ -21,6 +22,9 @@ function App() {
         </section>
         <section id="experiences">
           <Experiences />
+        </section>
+        <section id="projects">
+          <Projects />
         </section>
         <section id="contact">
           <Contact />
