@@ -276,6 +276,7 @@ img {
 .hero__portrait {
   position: relative;
   order: -1;
+  justify-self: center;
   width: 110px;
   margin: 0;
 }
