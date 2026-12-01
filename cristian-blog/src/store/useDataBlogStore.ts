@@ -9,10 +9,11 @@ import {
   type DocumentData,
 } from 'firebase/firestore';
 
-type DataBlogType = {
+export type DataBlogType = {
   id: string;
   category: string;
-  created_at?: string;
+  /** Milliseconds since epoch, or null when the document has no date. */
+  createdAt: number | null;
   description: string;
   example_link?: string;
   posted_by?: string;
@@ -22,35 +23,32 @@ type DataBlogType = {
 type DataBlogStoreType = {
   dataBlog: DataBlogType[];
   loading: boolean;
+  loaded: boolean;
   error: string | null;
   setDataBlog: () => Promise<void>;
-  setLoading: (loading: boolean) => void;
-  setError: (error: string | null) => void;
 };
 
 const useDataBlogStore = create<DataBlogStoreType>()(
-  devtools((set) => ({
+  devtools((set, get) => ({
     dataBlog: [],
     loading: false,
+    loaded: false,
     error: null,
     setDataBlog: async () => {
-      const htmlDataArray = await fetchDataBlog('blog-data');
-      if (htmlDataArray) {
+      if (get().loading || get().loaded) return;
+      set({loading: true, error: null});
+      const posts = await fetchDataBlog('blog-data');
+      if (posts) {
+        // Newest first; posts without a date go last.
+        posts.sort((a, b) => (b.createdAt ?? 0) - (a.createdAt ?? 0));
+        set({dataBlog: posts, loading: false, loaded: true});
+      } else {
         set({
-          dataBlog: htmlDataArray.map((item) => ({
-            id: item.id,
-            title: item.title,
-            category: item.category,
-            created_at: item.created_at,
-            description: item.description,
-            example_link: item.example_link,
-            posted_by: item.posted_by,
-          })),
+          loading: false,
+          error: 'The posts could not be loaded. Please try again later.',
         });
       }
     },
-    setLoading: (loading: boolean) => set({loading: loading}),
-    setError: (error: string | null) => set({error: error}),
   }))
 );
 
@@ -62,25 +60,22 @@ const fetchDataBlog = async (
       collection(database, collectionName)
     );
 
-    const htmlDataArray: DataBlogType[] = [];
+    const posts: DataBlogType[] = [];
 
     querySnapshot.forEach((doc) => {
       const docData = doc.data();
-      const id = doc.id;
-
-      // Add each document as an item in the array
-      htmlDataArray.push({
-        category: docData.category || '',
-        created_at: docData.created_at.toDate().toLocaleString() || '',
+      posts.push({
+        id: doc.id,
+        category: docData.category || 'General',
+        createdAt: docData.created_at?.toDate?.().getTime() ?? null,
         description: docData.description || '',
         example_link: docData.example_link || '',
         posted_by: docData.posted_by || '',
-        title: docData.title || '',
-        id,
+        title: docData.title || 'Untitled',
       });
     });
 
-    return htmlDataArray;
+    return posts;
   } catch (error) {
     console.error('Error fetching documents: ', error);
     return null;
