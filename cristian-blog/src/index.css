@@ -617,8 +617,12 @@ img {
   border-radius: 14px;
   height: auto;
 }
+/* Tables scroll sideways on small screens instead of breaking words. */
 .prose table {
+  display: block;
   width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
   border-collapse: collapse;
   font-size: 0.95rem;
 }
@@ -627,6 +631,13 @@ img {
   padding: 10px 12px;
   border-bottom: 1px solid var(--line);
   text-align: left;
+  vertical-align: top;
+  overflow-wrap: normal;
+  min-width: 120px;
+}
+.prose th {
+  color: var(--cloud);
+  white-space: nowrap;
 }
 .prose hr {
   border: 0;
