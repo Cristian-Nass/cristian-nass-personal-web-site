@@ -13,7 +13,11 @@ The two apps don't share code. Run commands from the directory of the app you ar
 
 ## Commands
 
-Yarn 4 is pinned via `packageManager` and `.yarn/releases` (run `corepack enable` if `yarn` is missing). Node version: `.nvmrc` (20.11.1).
+Node version: `.nvmrc` (26.13.1); both `package.json` files require `>=26` via `engines`.
+
+Yarn 4 is pinned via `packageManager` and `.yarn/releases/yarn-4.9.3.cjs`. Node 25+ no longer bundles corepack, so `yarn` may be missing: either `npm i -g corepack && corepack enable`, or run the pinned release directly with `node .yarn/releases/yarn-4.9.3.cjs <command>` (from `cristian-blog/`, use `node ../.yarn/releases/yarn-4.9.3.cjs`; the blog inherits the root `.yarnrc.yml`).
+
+The Firebase CLI is a global npm package, and nvm keeps global packages per Node version, so after switching Node versions it may need `npm i -g firebase-tools` again. firebase-tools 15.34 works on Node 26.
 
 The project was created with Yarn. Stray `package-lock.json` files (from occasional `npm install`) exist in both apps; use `yarn` for installs, not npm. Yarn 4 writes `yarn.lock` with a `__metadata:` header. If the file shows `# yarn lockfile v1` instead, Yarn 1 rewrote it by mistake, so restore it rather than committing it.
 
