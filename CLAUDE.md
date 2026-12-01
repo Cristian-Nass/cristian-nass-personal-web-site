@@ -65,7 +65,8 @@ Formatting follows `.prettierrc`: single quotes, no bracket spacing (`{a}` not `
 - `src/firebase/setup.ts` initializes Firebase and exports the Firestore instance. The web API key in it is public by design; access is controlled by Firestore rules.
 - `src/store/useDataBlogStore.ts` (Zustand) fetches the `blog-data` collection once from `App.tsx`. Each document has `title`, `category`, `description` (HTML, rendered with `dangerouslySetInnerHTML`), `example_link`, `posted_by`, and `created_at` (Firestore Timestamp).
 - Routes (in `App.tsx`, inside the shared `Layout`): `/` → `BlogPage` (post list with category filter), `/posts/:id` → `PostPage` (`id` is the Firestore doc id). Unknown paths also render `PostPage`, which shows its not-found state.
-- The old `html` Firestore collection is still used by the separate cristian-notes site. Don't delete or change it.
+- The old `html` Firestore collection was deleted on 2026-12-01; its content now lives in `blog-data` as the "Semantic HTML" series (doc ids `semantic-html-*`). The cristian-notes hosting site is an old copy of the blog that reads `blog-data`.
+- The front-page hero shows `src/assets/img/cristian-cutout.webp`, a transparent cut-out of `cristian-back.webp` (which has a light background and is used for the round avatars).
 
 ## Firebase
 

@@ -3,6 +3,7 @@ import {useSearchParams} from 'react-router-dom';
 import useDataBlogStore from '../store/useDataBlogStore';
 import PostCard from '../components/PostCard';
 import useDocumentTitle from '../hooks/useDocumentTitle';
+import cristianCutout from '../assets/img/cristian-cutout.webp';
 
 const ALL = 'All';
 
@@ -32,15 +33,26 @@ const BlogPage = () => {
   return (
     <>
       <section className="hero">
-        <div className="container">
-          <p className="eyebrow">Cristian Nass — Blog</p>
-          <h1 className="hero__title">
-            Notes from <span className="accent">15+ years</span> on the web.
-          </h1>
-          <p className="hero__lead">
-            Short notes on HTML, CSS, JavaScript and the tools I use every day:
-            written down so I remember them, shared in case they help you too.
-          </p>
+        <div className="container hero__inner">
+          <div className="hero__text">
+            <p className="eyebrow">Cristian Nass — Blog</p>
+            <h1 className="hero__title">
+              Notes from <span className="accent">15+ years</span> on the web.
+            </h1>
+            <p className="hero__lead">
+              Short notes on HTML, CSS, JavaScript and the tools I use every
+              day: written down so I remember them, shared in case they help
+              you too.
+            </p>
+          </div>
+          <figure className="hero__portrait">
+            <img
+              src={cristianCutout}
+              alt="Illustration of Cristian Nass with his arms crossed"
+              width="356"
+              height="842"
+            />
+          </figure>
         </div>
       </section>
 
